@@ -43,7 +43,20 @@ app.use('/api/auth', authRoutes);
 app.use('/api/chargers', chargerRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/voice', voiceRoutes);
+// Serve the React frontend production build
+const frontendDistPath = path.join(__dirname, '../../frontend/dist');
 
+app.use(express.static(frontendDistPath));
+
+app.get('*', (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+
+  res.sendFile(path.join(frontendDistPath, 'index.html'), (err) => {
+    if (err) next(err);
+  });
+});
 // Global Error Handler
 app.use((err, req, res, next) => {
   console.error('[Unhandled Server Error]', err);

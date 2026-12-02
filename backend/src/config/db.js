@@ -47,6 +47,7 @@ const connectDB = async () => {
   } catch (err) {
     isMongoConnected = false;
     console.warn(`[Database Notice] MongoDB server not reachable at ${uri}.`);
+    console.error('[MongoDB Error]', err.message);
     console.warn(`[Database Notice] Operating in WattStop Persistent JSON Store mode (storage: backend/data/db.json).`);
     console.warn(`[Database Notice] All models, authentication, bookings, and operations remain fully persistent.`);
     initLocalStore();
